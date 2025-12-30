@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<h1>My Projects</h1>
+<div id="projects"></div>
+
+<script>
+fetch("/api/projects/")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("projects");
+    data.forEach(p => {
+      container.innerHTML += `
+        <div class="card">
+          ${p.image_url ? `<img src="${p.image_url}">` : ""}
+          <h2>${p.title}</h2>
+          <p>${p.description}</p>
+          <small>${p.technology_used}</small>
+        </div>
+      `;
+    });
+  });
+</script>
+
+</body>
+</html>
